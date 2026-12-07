@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Loop Breaker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <div id="stage">
+    <canvas id="game" aria-label="Loop Breaker game area"></canvas>
+
+    <div id="hud" hidden>
+      <div class="chip">Level <b id="hudLevel">1</b><span id="hudName"></span></div>
+      <div class="chip">Time <b id="hudTime">0:00.0</b></div>
+      <div class="chip loop">Loop <b id="hudLoop">1</b><span class="bar"><i id="hudBar"></i></span><b id="hudLeft">12</b></div>
+      <div class="chip">Echoes <b id="hudGhosts">0/3</b></div>
+      <div class="spacer"></div>
+      <button id="btnUndo" title="Remove the last echo (Q)">Undo echo</button>
+      <button id="btnLoop" title="End this loop now (E)">End loop</button>
+      <button id="btnRestart" title="Restart level (R)">Restart</button>
+      <button id="btnPause" title="Pause (P or Esc)">Pause</button>
+    </div>
+    <p id="hint" hidden aria-live="polite"></p>
+
+    <section id="menu" class="screen">
+      <h1>LOOP<span>BREAKER</span></h1>
+      <p class="sub">You are trapped in a time loop. Your past selves are your only help.</p>
+      <button class="primary" data-act="play" id="btnPlay">Play</button>
+      <div class="row">
+        <button data-act="levels">Levels</button>
+        <button data-act="help">How to play</button>
+        <button data-act="mute" class="mute">Sound: on</button>
+      </div>
+    </section>
+
+    <section id="levels" class="screen" hidden>
+      <h2>Choose a level</h2>
+      <div id="grid"></div>
+      <button data-act="menu">Main menu</button>
+    </section>
+
+    <section id="help" class="screen" hidden>
+      <h2>How to play</h2>
+      <ul>
+        <li><b>A / D</b> or <b>arrows</b> to move, <b>Space</b> to jump</li>
+        <li>When a loop ends, a blue echo repeats what you did, then waits where you finished</li>
+        <li><b>E</b> ends the loop early. <b>Q</b> removes the last echo</li>
+        <li>Each level gives a set number of echoes. Once all are used, they stay as they are</li>
+        <li>Letters link plates, switches, doors, lifts and lasers. All plates with a letter must be held</li>
+        <li>Lasers and spikes restart your loop</li>
+        <li><b>R</b> restarts the level and erases all echoes. <b>P</b> pauses</li>
+      </ul>
+      <button class="primary" data-act="back">Back</button>
+    </section>
+
+    <section id="pause" class="screen" hidden>
+      <h2>Paused</h2>
+      <button class="primary" data-act="resume">Resume</button>
+      <button data-act="restart">Restart level</button>
+      <button data-act="levels">Levels</button>
+      <button data-act="mute" class="mute">Sound: on</button>
+      <button data-act="menu">Main menu</button>
+    </section>
+
+    <section id="win" class="screen" hidden>
+      <h2 id="winTitle">Loop broken!</h2>
+      <p class="sub" id="winStats"></p>
+      <button class="primary" data-act="next" id="btnNext">Next level</button>
+      <div class="row">
+        <button data-act="restart">Play again</button>
+        <button data-act="levels">Levels</button>
+        <button data-act="menu">Main menu</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="rotate" class="screen" hidden>
+    <h2>Turn your device sideways</h2>
+    <p class="sub">Loop Breaker is best in landscape.</p>
+    <button id="btnPortrait">Play in portrait</button>
+  </section>
+
+  <div id="touch" hidden>
+    <div class="pad">
+      <button data-key="left" aria-label="Move left">&#9664;</button>
+      <button data-key="right" aria-label="Move right">&#9654;</button>
+    </div>
+    <div class="pad">
+      <button data-key="jump" aria-label="Jump">JUMP</button>
+    </div>
+  </div>
+</main>
+
+<script src="js/levels.js"></script>
+<script src="js/replay.js"></script>
+<script src="js/world.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/poki.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
